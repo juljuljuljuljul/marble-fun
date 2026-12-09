@@ -104,14 +104,17 @@
   <h1>Marble Fun <span>Ebru marbling</span></h1>
 
   <div id="proUI">
-  <div class="label">Tool</div>
-  <div class="tools" id="tools">
-    <button data-tool="drop" class="on" title="1">Drop</button>
-    <button data-tool="sprinkle" title="2">Sprinkle</button>
-    <button data-tool="stylus" title="3">Stylus</button>
-    <button data-tool="comb" title="4">Comb</button>
-    <button data-tool="swirl" title="5">Swirl</button>
-    <button data-tool="pour" title="6">Pour</button>
+  <div class="label">Add ink</div>
+  <div class="tools">
+    <button data-tool="drop" class="on">Drop</button>
+    <button data-tool="sprinkle">Sprinkle</button>
+    <button data-tool="pour">Pour</button>
+  </div>
+  <div class="label">Move ink</div>
+  <div class="tools">
+    <button data-tool="stylus">Stylus</button>
+    <button data-tool="comb">Comb</button>
+    <button data-tool="swirl">Swirl</button>
   </div>
 
   <div class="label" id="toolTitle">Drop settings</div>
@@ -147,9 +150,13 @@
   </div>
 
   <div id="kidUI" hidden>
+    <div class="label">Paint</div>
     <div class="kidTools">
       <button data-tool="drop"><span>💧</span>Drop</button>
       <button data-tool="sprinkle"><span>✨</span>Sprinkle</button>
+    </div>
+    <div class="label">Mix</div>
+    <div class="kidTools">
       <button data-tool="stylus"><span>✏️</span>Draw</button>
       <button data-tool="swirl"><span>🌀</span>Swirl</button>
     </div>
@@ -629,8 +636,8 @@ $('randSize').onchange = () => { updateVisibility(); updateCursor(); };
 });
 $('bg').oninput = () => dirty = true;
 // tool descriptions live in the buttons' hover tooltips
-document.querySelectorAll('#tools [data-tool]').forEach(b => b.title = HINTS[b.dataset.tool]);
-document.querySelectorAll('.kidTools [data-tool]').forEach(b => b.title = KID_HINTS[b.dataset.tool]);
+document.querySelectorAll('.tools [data-tool]').forEach((b, i) => b.title = `${HINTS[b.dataset.tool]} (${i + 1})`);
+document.querySelectorAll('.kidTools [data-tool]').forEach((b, i) => b.title = `${KID_HINTS[b.dataset.tool]} (${i + 1})`);
 $('undo').onclick = undo;
 $('clear').onclick = () => { snapshot(); drops = []; pours = []; pour = null; anim = null; dirty = true; };
 $('save').onclick = () => {
@@ -642,7 +649,7 @@ addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') return;
   if ((e.metaKey || e.ctrlKey) && e.key === 'z' || e.key === 'z') { e.preventDefault(); undo(); return; }
   if (e.key === 'f') { fsElement() ? exitFullscreen() : enterFullscreen(); return; }
-  const t = (kid ? KID.tools : ['drop', 'sprinkle', 'stylus', 'comb', 'swirl', 'pour'])[+e.key - 1];
+  const t = (kid ? KID.tools : ['drop', 'sprinkle', 'pour', 'stylus', 'comb', 'swirl'])[+e.key - 1];
   if (t) setTool(t);
 });
 new ResizeObserver(resize).observe($('stage'));
